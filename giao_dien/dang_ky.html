@@ -1,0 +1,32 @@
+<div class="card" style="max-width:500px; margin:0 auto;">
+    <h2>Đăng ký & Kích hoạt 2FA (TOTP)</h2>
+    <!-- BEGIN: LOI -->
+    <div class="alert alert-err">{ERR}</div>
+    <!-- END: LOI -->
+
+    <!-- BEGIN: QR_TOTP -->
+    <div class="alert alert-ok">Đăng ký thành công. Quét mã QR bằng Google Authenticator:</div>
+    <div style="text-align:center; margin:16px 0;">
+        <img src="{QR_URL}" alt="QR TOTP">
+        <p>Khóa thủ công: <code>{SECRET}</code></p>
+    </div>
+    <p class="muted">Hash Argon2id lưu CSDL: <code>{HASH}</code></p>
+    <a href="{BASE_URL}/dang_nhap.php" class="btn" style="width:100%; text-align:center;">Đăng nhập ngay</a>
+    <!-- END: QR_TOTP -->
+
+    <!-- BEGIN: FORM_DANG_KY -->
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+        <label>Tên đăng nhập</label>
+        <input type="text" name="ten_dang_nhap" required>
+        <label>Mật khẩu (Argon2id)</label>
+        <input type="password" name="mat_khau" required>
+        <label>Vai trò</label>
+        <select name="vai_tro">
+            <option value="user">Khách hàng (User)</option>
+            <option value="admin">Quản trị viên (Admin)</option>
+        </select>
+        <button type="submit" class="btn">Tạo tài khoản</button>
+    </form>
+    <!-- END: FORM_DANG_KY -->
+</div>

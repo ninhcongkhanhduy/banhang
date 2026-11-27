@@ -1,0 +1,40 @@
+<!-- BEGIN: LOI_403 -->
+<div class="alert alert-err">{ERR_403}</div>
+<!-- END: LOI_403 -->
+
+<!-- BEGIN: CHI_TIET -->
+<div class="card">
+    <h2>Chi tiết đơn hàng #{ID}</h2>
+    <p><strong>Khách hàng:</strong> {TEN_DANG_NHAP}</p>
+    <p><strong>Sản phẩm:</strong> {TEN_SP} - <span class="price">{TONG_TIEN_FMT} đ</span></p>
+    <hr>
+    <h4>Dữ liệu đã giải mã AES-256-GCM:</h4>
+    <ul>
+        <li><strong>SĐT:</strong> {SDT_GIAI_MA}</li>
+        <li><strong>Địa chỉ:</strong> {DIA_CHI_GIAI_MA}</li>
+        <li><strong>CCCD:</strong> {CCCD_GIAI_MA}</li>
+    </ul>
+    <h4>Ciphertext lưu trong CSDL:</h4>
+    <p>SĐT DB: <code>{SDT_MAHOC}</code></p>
+    <p>CCCD DB: <code>{CCCD_MAHOC}</code></p>
+    <a href="{BASE_URL}/don_hang.php" class="btn">Quay lại danh sách</a>
+</div>
+<!-- END: CHI_TIET -->
+
+<!-- BEGIN: DANH_SACH -->
+<div class="card">
+    <h2>Đơn hàng của bạn</h2>
+    <table>
+        <tr><th>Mã ĐH</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Ngày đặt</th><th>Chi tiết</th></tr>
+        <!-- BEGIN: DON_ROW -->
+        <tr>
+            <td>#{ID}</td>
+            <td>{TEN_SP}</td>
+            <td>{TONG_TIEN_FMT} đ</td>
+            <td>{NGAY_TAO}</td>
+            <td><a href="{BASE_URL}/don_hang.php?id={ID}" class="btn">Xem</a></td>
+        </tr>
+        <!-- END: DON_ROW -->
+    </table>
+</div>
+<!-- END: DANH_SACH -->

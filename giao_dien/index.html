@@ -1,0 +1,31 @@
+<div class="card">
+    <form method="GET" class="grid" style="grid-template-columns: 2fr 1fr auto; align-items: center;">
+        <input type="text" name="q" placeholder="Tìm điện thoại, laptop..." value="{Q}" style="margin:0;">
+        <select name="loai" style="margin:0;">
+            <option value="">-- Tất cả danh mục --</option>
+            <option value="DienThoai" {SEL_DT}>Điện thoại</option>
+            <option value="Laptop" {SEL_LT}>Laptop</option>
+        </select>
+        <button type="submit" class="btn">Tìm kiếm</button>
+    </form>
+    <!-- BEGIN: TU_KHOA_TIM -->
+    <p class="muted" style="margin-bottom:0;">Kết quả cho: <strong>{Q}</strong></p>
+    <!-- END: TU_KHOA_TIM -->
+</div>
+
+<div class="grid">
+    <!-- BEGIN: SP_ITEM -->
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+            <span class="muted">{LOAI}</span>
+            <h3 style="margin:6px 0;">{TEN_SP}</h3>
+            <p class="muted">{CAU_HINH}</p>
+            <p class="muted">{MO_TA}</p>
+        </div>
+        <div>
+            <p class="price">{GIA_FMT} đ</p>
+            <a href="{BASE_URL}/thanh_toan.php?sp_id={ID}" class="btn" style="width:100%; text-align:center;">Mua ngay</a>
+        </div>
+    </div>
+    <!-- END: SP_ITEM -->
+</div>

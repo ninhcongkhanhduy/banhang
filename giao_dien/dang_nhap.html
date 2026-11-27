@@ -1,0 +1,16 @@
+<div class="card" style="max-width:440px; margin:0 auto;">
+    <h2>Đăng nhập (Mật khẩu + TOTP)</h2>
+    <!-- BEGIN: LOI -->
+    <div class="alert alert-err">{ERR}</div>
+    <!-- END: LOI -->
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+        <label>Tên đăng nhập</label>
+        <input type="text" name="ten_dang_nhap" required>
+        <label>Mật khẩu</label>
+        <input type="password" name="mat_khau" required>
+        <label>Mã TOTP 6 số</label>
+        <input type="text" name="totp" maxlength="6" placeholder="123456" required>
+        <button type="submit" class="btn" style="width:100%;">Đăng nhập</button>
+    </form>
+</div>

@@ -1,0 +1,43 @@
+<div class="card">
+    <h2>Thêm Điện thoại / Laptop</h2>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+        <input type="hidden" name="them_sp" value="1">
+        <label>Tên sản phẩm</label>
+        <input type="text" name="ten_sp" required>
+        <label>Loại sản phẩm</label>
+        <select name="loai">
+            <option value="DienThoai">Điện thoại</option>
+            <option value="Laptop">Laptop</option>
+        </select>
+        <label>Giá bán (VNĐ)</label>
+        <input type="number" name="gia" required>
+        <label>Cấu hình</label>
+        <input type="text" name="cau_hinh" required>
+        <label>Mô tả</label>
+        <textarea name="mo_ta" rows="3"></textarea>
+        <button type="submit" class="btn btn-success">Lưu sản phẩm</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Danh sách sản phẩm</h2>
+    <table>
+        <tr><th>ID</th><th>Tên SP</th><th>Loại</th><th>Giá</th><th>Thao tác</th></tr>
+        <!-- BEGIN: SP_ROW -->
+        <tr>
+            <td>{ID}</td>
+            <td>{TEN_SP}</td>
+            <td>{LOAI}</td>
+            <td>{GIA_FMT} đ</td>
+            <td>
+                <form method="POST" style="margin:0;">
+                    <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+                    <input type="hidden" name="xoa_id" value="{ID}">
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        <!-- END: SP_ROW -->
+    </table>
+</div>
