@@ -39,7 +39,8 @@ foreach ($san_phams as $sp) {
         'TEN_SP'   => $sp['ten_sp'],
         'CAU_HINH' => $sp['cau_hinh'],
         'MO_TA'    => $sp['mo_ta'],
-        'GIA_FMT'  => number_format((float)$sp['gia'])
+        'GIA_FMT'  => number_format((float)$sp['gia']),
+        'HINH_ANH' => !empty($sp['hinh_anh']) ? $sp['hinh_anh'] : 'https://placehold.co/600x400/e2e8f0/475569?text=No+Image',
     ]);
 }
 

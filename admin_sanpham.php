@@ -12,12 +12,18 @@ if (($_SESSION['vai_tro'] ?? '') !== 'admin') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     kiem_tra_csrf();
     if (isset($_POST['them_sp'])) {
-        $stmt = $pdo->prepare("INSERT INTO san_pham (ten_sp, loai, gia, cau_hinh, mo_ta) VALUES (?, ?, ?, ?, ?)");
+        $hinh_anh = trim($_POST['hinh_anh'] ?? '');
+        // Chỉ cho phép link http/https hoặc đường dẫn nội bộ anh/... khi ở chế độ secure
+        if (SECURITY_MODE === 'secure' && $hinh_anh !== '' && !preg_match('#^(https?://|anh/)#i', $hinh_anh)) {
+            $hinh_anh = '';
+        }
+        $stmt = $pdo->prepare("INSERT INTO san_pham (ten_sp, loai, gia, cau_hinh, hinh_anh, mo_ta) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([
             $_POST['ten_sp'],
             $_POST['loai'],
             (int)$_POST['gia'],
             $_POST['cau_hinh'],
+            $hinh_anh,
             $_POST['mo_ta']
         ]);
     } elseif (isset($_POST['xoa_id'])) {
@@ -35,10 +41,11 @@ $tpl->assign('CSRF_TOKEN', csrf_token());
 
 foreach ($san_phams as $sp) {
     $tpl->parse('SP_ROW', [
-        'ID'      => (int)$sp['id'],
-        'TEN_SP'  => $sp['ten_sp'],
-        'LOAI'    => $sp['loai'],
-        'GIA_FMT' => number_format((float)$sp['gia'])
+        'ID'       => (int)$sp['id'],
+        'HINH_ANH' => !empty($sp['hinh_anh']) ? $sp['hinh_anh'] : 'https://placehold.co/120x80/e2e8f0/475569?text=No+Img',
+        'TEN_SP'   => $sp['ten_sp'],
+        'LOAI'     => $sp['loai'],
+        'GIA_FMT'  => number_format((float)$sp['gia'])
     ]);
 }
 

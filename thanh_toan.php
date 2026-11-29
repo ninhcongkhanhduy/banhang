@@ -31,5 +31,6 @@ $tpl->assign('TEN_SP', $sp['ten_sp']);
 $tpl->assign('GIA_FMT', number_format((float)$sp['gia']));
 $tpl->assign('CSRF_TOKEN', csrf_token());
 $tpl->assign('SP_ID', (int)$sp['id']);
+$tpl->assign('HINH_ANH', !empty($sp['hinh_anh']) ? $sp['hinh_anh'] : 'https://placehold.co/600x400/e2e8f0/475569?text=No+Image');
 
 hien_thi_trang('Thanh toán đơn hàng', $tpl);
