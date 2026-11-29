@@ -5,12 +5,19 @@ require_once __DIR__ . '/xtemplate.class.php';
 
 $err = '';
 $qr_data = null;
+$cho_phep_chon_vai_tro = (isset($_GET['vaitro']) && $_GET['vaitro'] === 'admin');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     kiem_tra_csrf();
     $user = trim($_POST['ten_dang_nhap'] ?? '');
     $pass = $_POST['mat_khau'] ?? '';
-    $role = ($_POST['vai_tro'] ?? 'user') === 'admin' ? 'admin' : 'user';
+
+    // Chỉ cho phép gán quyền admin khi truy cập đúng link ?vaitro=admin
+    if ($cho_phep_chon_vai_tro && ($_POST['vai_tro'] ?? 'user') === 'admin') {
+        $role = 'admin';
+    } else {
+        $role = 'user';
+    }
 
     if (strlen($user) < 3 || strlen($pass) < 6) {
         $err = 'Tên đăng nhập tối thiểu 3 ký tự và mật khẩu tối thiểu 6 ký tự.';
@@ -47,6 +54,9 @@ if ($qr_data) {
         'HASH'   => $qr_data['hash']
     ]);
 } else {
+    if ($cho_phep_chon_vai_tro) {
+        $tpl->parse('CHON_VAI_TRO');
+    }
     $tpl->parse('FORM_DANG_KY');
 }
 

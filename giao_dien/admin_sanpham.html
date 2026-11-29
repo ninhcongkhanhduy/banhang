@@ -1,46 +1,65 @@
 <div class="card">
-    <h2>Thêm Điện thoại / Laptop</h2>
-    <form method="POST">
+    <h2>{FORM_TITLE}</h2>
+    <!-- BEGIN: LOI -->
+    <div class="alert alert-err">{ERR}</div>
+    <!-- END: LOI -->
+
+    <form method="POST" enctype="multipart/form-data">
         <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
-        <input type="hidden" name="them_sp" value="1">
+        <input type="hidden" name="luu_sp" value="1">
+        <input type="hidden" name="edit_id" value="{EDIT_ID}">
+
         <label>Tên sản phẩm</label>
-        <input type="text" name="ten_sp" required>
+        <input type="text" name="ten_sp" value="{TEN_SP}" required>
+
         <label>Loại sản phẩm</label>
         <select name="loai">
-            <option value="DienThoai">Điện thoại</option>
-            <option value="Laptop">Laptop</option>
+            <option value="DienThoai" {SEL_DT}>Điện thoại</option>
+            <option value="Laptop" {SEL_LT}>Laptop</option>
         </select>
+
         <label>Giá bán (VNĐ)</label>
-        <input type="number" name="gia" required>
+        <input type="number" name="gia" value="{GIA}" required>
+
         <label>Cấu hình</label>
-        <input type="text" name="cau_hinh" required>
-        <label>Link hình ảnh (HTTPS hoặc đường dẫn anh/tenfile.jpg)</label>
-        <input type="text" name="hinh_anh" placeholder="https://... hoặc anh/sp1.jpg">        
+        <input type="text" name="cau_hinh" value="{CAU_HINH}" required>
+
+        <label>Upload hình ảnh từ máy (JPG, PNG, WEBP, GIF - Tối đa 2MB)</label>
+        <input type="file" name="file_anh" accept=".jpg,.jpeg,.png,.webp,.gif">
+
+        <label>Hoặc dùng link hình ảnh (Ưu tiên ảnh upload nếu chọn cả hai)</label>
+        <input type="text" name="hinh_anh" value="{HINH_ANH}" placeholder="https://... hoặc anh/tenfile.jpg">
+
         <label>Mô tả</label>
-        <textarea name="mo_ta" rows="3"></textarea>
-        <button type="submit" class="btn btn-success">Lưu sản phẩm</button>
+        <textarea name="mo_ta" rows="3">{MO_TA}</textarea>
+
+        <button type="submit" class="btn btn-success">{BTN_LABEL}</button>
+        <!-- BEGIN: NUT_HUY_SUA -->
+        <a href="{BASE_URL}/admin_sanpham.php" class="btn" style="background:#64748b; margin-left:8px;">Hủy sửa</a>
+        <!-- END: NUT_HUY_SUA -->
     </form>
 </div>
 
 <div class="card">
     <h2>Danh sách sản phẩm</h2>
     <table>
-      <tr><th>ID</th><th>Ảnh</th><th>Tên SP</th><th>Loại</th><th>Giá</th><th>Thao tác</th></tr>
-      <!-- BEGIN: SP_ROW -->
-      <tr>
-          <td>{ID}</td>
-          <td><img src="{HINH_ANH}" alt="{TEN_SP}" class="thumb-img"></td>
-          <td>{TEN_SP}</td>
-          <td>{LOAI}</td>
-          <td>{GIA_FMT} đ</td>
-          <td>
-              <form method="POST" style="margin:0;">
-                  <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
-                  <input type="hidden" name="xoa_id" value="{ID}">
-                  <button type="submit" class="btn btn-danger">Xóa</button>
-              </form>
-          </td>
-      </tr>
-      <!-- END: SP_ROW -->
+        <tr><th>ID</th><th>Ảnh</th><th>Tên SP</th><th>Loại</th><th>Giá</th><th>Thao tác</th></tr>
+        <!-- BEGIN: SP_ROW -->
+        <tr>
+            <td>{ID}</td>
+            <td><img src="{HINH_ANH}" alt="{TEN_SP}" class="thumb-img"></td>
+            <td>{TEN_SP}</td>
+            <td>{LOAI}</td>
+            <td>{GIA_FMT} đ</td>
+            <td style="white-space:nowrap;">
+                <a href="{BASE_URL}/admin_sanpham.php?edit={ID}" class="btn" style="margin-right:6px;">Sửa</a>
+                <form method="POST" style="display:inline; margin:0;">
+                    <input type="hidden" name="csrf_token" value="{CSRF_TOKEN}">
+                    <input type="hidden" name="xoa_id" value="{ID}">
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        <!-- END: SP_ROW -->
     </table>
 </div>

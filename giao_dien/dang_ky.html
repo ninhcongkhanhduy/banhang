@@ -21,11 +21,15 @@
         <input type="text" name="ten_dang_nhap" required>
         <label>Mật khẩu (Argon2id)</label>
         <input type="password" name="mat_khau" required>
+
+        <!-- BEGIN: CHON_VAI_TRO -->
         <label>Vai trò</label>
         <select name="vai_tro">
             <option value="user">Khách hàng (User)</option>
-            <option value="admin">Quản trị viên (Admin)</option>
+            <option value="admin" selected>Quản trị viên (Admin)</option>
         </select>
+        <!-- END: CHON_VAI_TRO -->
+
         <button type="submit" class="btn">Tạo tài khoản</button>
     </form>
     <!-- END: FORM_DANG_KY -->
