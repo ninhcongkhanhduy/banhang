@@ -28,9 +28,9 @@ if (isset($_GET['id'])) {
             'TEN_DANG_NHAP'   => $don['ten_dang_nhap'],
             'TEN_SP'          => $don['ten_sp'],
             'TONG_TIEN_FMT'   => number_format((float)$don['tong_tien']),
-            'SDT_GIAI_MA'     => giai_ma_du_lieu($don['sdt_mahoa']),
-            'DIA_CHI_GIAI_MA' => giai_ma_du_lieu($don['dia_chi_mahoa']),
-            'CCCD_GIAI_MA'    => giai_ma_du_lieu($don['cccd_mahoa']),
+            'SDT_GIAI_MA'     => giai_ma_du_lieu($don['sdt_mahoa'], 'sdt'),
+            'DIA_CHI_GIAI_MA' => giai_ma_du_lieu($don['dia_chi_mahoa'], 'dia_chi'),
+            'CCCD_GIAI_MA'    => giai_ma_du_lieu($don['cccd_mahoa'], 'cccd'),
             'SDT_MAHOC'       => $don['sdt_mahoa'],
             'CCCD_MAHOC'      => $don['cccd_mahoa']
         ]);

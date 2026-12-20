@@ -1,1 +1,8 @@
 config.php
+# Khóa AES và bản xuất CSDL thật: không đưa lên git
+du_lieu/*.key
+# Ảnh sản phẩm do quản trị viên tải lên
+anh/*
+!anh/.gitkeep
+# Báo cáo do công cụ kiểm thử sinh ra
+cong_cu/bao_cao/

@@ -1,4 +1,4 @@
-<div class="card" style="max-width:500px; margin:0 auto;">
+<div class="card kieu-5">
     <h2>Đăng ký & Kích hoạt 2FA (TOTP)</h2>
     <!-- BEGIN: LOI -->
     <div class="alert alert-err">{ERR}</div>
@@ -6,12 +6,13 @@
 
     <!-- BEGIN: QR_TOTP -->
     <div class="alert alert-ok">Đăng ký thành công. Quét mã QR bằng Google Authenticator:</div>
-    <div style="text-align:center; margin:16px 0;">
-        <img src="{QR_URL}" alt="QR TOTP">
+    <div class="kieu-6">
+        <canvas id="ma-qr" data-noi-dung="{QR_NOI_DUNG}"></canvas>
         <p>Khóa thủ công: <code>{SECRET}</code></p>
     </div>
     <p class="muted">Hash Argon2id lưu CSDL: <code>{HASH}</code></p>
-    <a href="{BASE_URL}/dang_nhap.php" class="btn" style="width:100%; text-align:center;">Đăng nhập ngay</a>
+    <a href="{BASE_URL}/dang_nhap.php" class="btn kieu-7">Đăng nhập ngay</a>
+    <script src="{BASE_URL}/giao_dien/qr.js"></script>
     <!-- END: QR_TOTP -->
 
     <!-- BEGIN: FORM_DANG_KY -->

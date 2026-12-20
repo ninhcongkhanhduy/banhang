@@ -9,7 +9,12 @@ $loai = $_GET['loai'] ?? '';
 if (SECURITY_MODE === 'vulnerable') {
     $sql = "SELECT * FROM san_pham WHERE ten_sp LIKE '%$q%'";
     if ($loai !== '') $sql .= " AND loai = '$loai'";
-    $san_phams = $pdo->query($sql)->fetchAll();
+    try {
+        $san_phams = $pdo->query($sql)->fetchAll();
+    } catch (PDOException $e) {
+        http_response_code(500);
+        die('Lỗi SQL: ' . $e->getMessage() . ' | ' . $sql); // BẢN LỖI: lộ câu lệnh SQL
+    }
 } else {
     $sql = "SELECT * FROM san_pham WHERE ten_sp LIKE ?";
     $params = ['%' . $q . '%'];
@@ -40,7 +45,7 @@ foreach ($san_phams as $sp) {
         'CAU_HINH' => $sp['cau_hinh'],
         'MO_TA'    => $sp['mo_ta'],
         'GIA_FMT'  => number_format((float)$sp['gia']),
-        'HINH_ANH' => !empty($sp['hinh_anh']) ? $sp['hinh_anh'] : 'https://placehold.co/600x400/e2e8f0/475569?text=No+Image',
+        'HINH_ANH' => anh_san_pham($sp['hinh_anh']),
     ]);
 }
 

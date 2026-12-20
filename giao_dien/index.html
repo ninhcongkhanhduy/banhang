@@ -1,7 +1,7 @@
 <div class="card">
-    <form method="GET" class="grid" style="grid-template-columns: 2fr 1fr auto; align-items: center;">
-        <input type="text" name="q" placeholder="Tìm điện thoại, laptop..." value="{Q}" style="margin:0;">
-        <select name="loai" style="margin:0;">
+    <form method="GET" class="grid kieu-10">
+        <input class="kieu-11" type="text" name="q" placeholder="Tìm điện thoại, laptop..." value="{Q}">
+        <select class="kieu-11" name="loai">
             <option value="">-- Tất cả danh mục --</option>
             <option value="DienThoai" {SEL_DT}>Điện thoại</option>
             <option value="Laptop" {SEL_LT}>Laptop</option>
@@ -9,23 +9,23 @@
         <button type="submit" class="btn">Tìm kiếm</button>
     </form>
     <!-- BEGIN: TU_KHOA_TIM -->
-    <p class="muted" style="margin-bottom:0;">Kết quả cho: <strong>{Q}</strong></p>
+    <p class="muted kieu-12">Kết quả cho: <strong>{Q}</strong></p>
     <!-- END: TU_KHOA_TIM -->
 </div>
 
 <div class="grid">
 <!-- BEGIN: SP_ITEM -->
-    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+    <div class="card kieu-13">
         <div>
             <img src="{HINH_ANH}" alt="{TEN_SP}" class="product-img" loading="lazy">
             <span class="muted">{LOAI}</span>
-            <h3 style="margin:6px 0;">{TEN_SP}</h3>
+            <h3 class="kieu-14">{TEN_SP}</h3>
             <p class="muted">{CAU_HINH}</p>
             <p class="muted">{MO_TA}</p>
         </div>
         <div>
             <p class="price">{GIA_FMT} đ</p>
-            <a href="{BASE_URL}/thanh_toan.php?sp_id={ID}" class="btn" style="width:100%; text-align:center;">Mua ngay</a>
+            <a href="{BASE_URL}/thanh_toan.php?sp_id={ID}" class="btn kieu-7">Mua ngay</a>
         </div>
     </div>
     <!-- END: SP_ITEM -->

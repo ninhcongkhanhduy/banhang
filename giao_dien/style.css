@@ -143,3 +143,23 @@ img {
     border-radius: 6px;
     vertical-align: middle;
 }
+
+
+/* Chuyển từ style nội dòng trong các tệp .html, để CSP không cần 'unsafe-inline' */
+.kieu-1.kieu-1 { background:#64748b; margin-left:8px; }
+.kieu-2.kieu-2 { white-space:nowrap; }
+.kieu-3.kieu-3 { margin-right:6px; }
+.kieu-4.kieu-4 { display:inline; margin:0; }
+.kieu-5.kieu-5 { max-width:500px; margin:0 auto; }
+.kieu-6.kieu-6 { text-align:center; margin:16px 0; }
+.kieu-7.kieu-7 { width:100%; text-align:center; }
+.kieu-8.kieu-8 { max-width:440px; margin:0 auto; }
+.kieu-9.kieu-9 { width:100%; }
+.kieu-10.kieu-10 { grid-template-columns: 2fr 1fr auto; align-items: center; }
+.kieu-11.kieu-11 { margin:0; }
+.kieu-12.kieu-12 { margin-bottom:0; }
+.kieu-13.kieu-13 { display:flex; flex-direction:column; justify-content:space-between; }
+.kieu-14.kieu-14 { margin:6px 0; }
+.kieu-15.kieu-15 { max-width:560px; margin:0 auto; }
+.kieu-16.kieu-16 { max-height:220px; }
+#ma-qr { max-width: 240px; height: auto; }

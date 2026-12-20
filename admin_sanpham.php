@@ -72,13 +72,26 @@ function xu_ly_upload_anh(array $file, string &$err): ?string {
 
 $err = '';
 
+function xoa_san_pham(PDO $pdo, int $id, string &$err): void {
+    try {
+        $pdo->prepare("DELETE FROM san_pham WHERE id = ?")->execute([$id]);
+    } catch (PDOException $e) {
+        $err = 'Không xóa được sản phẩm #' . $id . ' vì đã có đơn hàng.'; // khóa ngoại trong CSDL
+    }
+}
+
+// BẢN LỖI: nhận lệnh xóa cả bằng GET, không có mã CSRF -> trang giả mạo xóa được sản phẩm
+if (SECURITY_MODE === 'vulnerable' && isset($_GET['xoa_id'])) {
+    xoa_san_pham($pdo, (int)$_GET['xoa_id'], $err);
+}
+
 // Xử lý Thêm, Sửa hoặc Xóa
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     kiem_tra_csrf();
 
     if (isset($_POST['luu_sp'])) {
         $hinh_anh = trim($_POST['hinh_anh'] ?? '');
-        if (SECURITY_MODE === 'secure' && $hinh_anh !== '' && !preg_match('#^(https?://|anh/)#i', $hinh_anh)) {
+        if (SECURITY_MODE === 'secure' && $hinh_anh !== '' && !preg_match('#^anh/[\w.\-]+$#', $hinh_anh)) {
             $hinh_anh = '';
         }
 
@@ -118,10 +131,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         }
     } elseif (isset($_POST['xoa_id'])) {
-        $stmt = $pdo->prepare("DELETE FROM san_pham WHERE id = ?");
-        $stmt->execute([(int)$_POST['xoa_id']]);
-        header('Location: ' . BASE_URL . '/admin_sanpham.php');
-        exit();
+        xoa_san_pham($pdo, (int)$_POST['xoa_id'], $err);
+        if ($err === '') {
+            header('Location: ' . BASE_URL . '/admin_sanpham.php');
+            exit();
+        }
     }
 }
 
@@ -161,7 +175,7 @@ if ($edit_sp) {
 foreach ($san_phams as $sp) {
     $tpl->parse('SP_ROW', [
         'ID'       => (int)$sp['id'],
-        'HINH_ANH' => !empty($sp['hinh_anh']) ? $sp['hinh_anh'] : 'https://placehold.co/120x80/e2e8f0/475569?text=No+Img',
+        'HINH_ANH' => anh_san_pham($sp['hinh_anh']),
         'TEN_SP'   => $sp['ten_sp'],
         'LOAI'     => $sp['loai'],
         'GIA_FMT'  => number_format((float)$sp['gia'])
