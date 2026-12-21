@@ -3,7 +3,7 @@
 Đồ án xây dựng website bán điện thoại và laptop bằng **PHP 8.1 thuần**, **MariaDB** và **Nginx**, tập trung bảo vệ dữ liệu nhạy cảm của người dùng và phòng chống các lỗ hổng web phổ biến theo chuẩn **OWASP Top 10**, kèm chế độ chuyển đổi (`SECURITY_MODE`) phục vụ kiểm thử đối chiếu bằng **OWASP ZAP**.
 
 - **Môi trường triển khai:** Ubuntu Server, Nginx, PHP 8.1-FPM, MariaDB
-- **Demo:** `https://duyitek.com/banhang/`
+- **Demo:** ``
 
 ---
 
