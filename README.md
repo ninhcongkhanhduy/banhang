@@ -42,7 +42,6 @@ banhang/
 ├── config.php            # Kết nối PDO, công tắc SECURITY_MODE, HTTPS, Cookie & Headers
 ├── dang_ky.php           # Đăng ký tài khoản & tạo mã QR TOTP
 ├── dang_nhap.php         # Đăng nhập mật khẩu + TOTP 6 số
-├── database.sql          # Khởi tạo cấu trúc bảng và dữ liệu mẫu
 ├── don_hang.php          # Xem đơn hàng cá nhân (chống IDOR, giải mã AES-GCM)
 ├── index.php             # Trang chủ danh sách, tìm kiếm & lọc sản phẩm
 ├── thanh_toan.php        # Đặt hàng & mã hóa thông tin nhạy cảm
